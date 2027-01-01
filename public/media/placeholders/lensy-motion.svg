@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Lensy motion placeholder poster">
+  <rect width="1280" height="720" fill="#eef6ff"/>
+  <circle cx="1040" cy="180" r="120" fill="#d7ecff"/>
+  <circle cx="180" cy="560" r="90" fill="#d7ecff"/>
+  <circle cx="980" cy="430" r="150" fill="#0076d6"/>
+  <circle cx="980" cy="430" r="64" fill="none" stroke="#ffffff" stroke-width="16"/>
+  <circle cx="980" cy="430" r="22" fill="#ffffff"/>
+  <path d="M1084 534 L1160 610" stroke="#0a2b52" stroke-width="20" stroke-linecap="round"/>
+  <text x="96" y="120" fill="#0a2b52" font-family="sans-serif" font-size="42" font-weight="700">Lensy</text>
+  <text x="96" y="172" fill="#3d5a80" font-family="sans-serif" font-size="26">Coming Soon · silent preview</text>
+</svg>
