@@ -9,7 +9,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="aurora flex min-h-dvh flex-col">
       <SiteHeader />
-      <main className="site-main flex-1 pt-24 pb-[calc(7.5rem+env(safe-area-inset-bottom))] lg:pb-0">{children}</main>
+      <main className="site-main flex-1 pt-[4.75rem] pb-[calc(7.5rem+env(safe-area-inset-bottom))] lg:pt-24 lg:pb-0">{children}</main>
       <SiteFooter />
       <MobileNav role={user?.role ?? null} />
     </div>

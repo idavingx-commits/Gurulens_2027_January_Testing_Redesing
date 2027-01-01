@@ -33,7 +33,7 @@ export default async function MapPage({
       <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-700 sm:mt-3 sm:text-[15px]">
         Select any of the 25 districts. The lists and map use public teacher profiles only.
       </p>
-      <div className="mt-4 lg:mt-10">
+      <div className="mt-4 lg:mt-6">
         <DistrictMap districts={districts} selectedSlug={selectedSlug} error={error} />
       </div>
     </div>

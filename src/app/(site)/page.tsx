@@ -98,32 +98,32 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(HOME_JSON_LD) }} />
 
       <section className="relative overflow-hidden bg-white">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 pt-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pt-10 lg:pb-24">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-4 px-4 pt-2 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:gap-8 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pt-10 lg:pb-24">
           <div>
             <p className="eyebrow">Sri Lanka&apos;s teacher platform</p>
-            <h1 className="display-title mt-3 text-[clamp(2.15rem,8vw,5.4rem)] sm:mt-4">
+            <h1 className="display-title mt-2 text-[clamp(1.9rem,7.4vw,5.4rem)] sm:mt-4">
               Find the teacher
               <span className="mt-1 block text-brand-600">who fits.</span>
             </h1>
-            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink-700 sm:mt-5 sm:text-[17px]">
+            <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-ink-700 sm:mt-5 sm:text-[17px]">
               Compare public tuition profiles by subject, grade and district. Read reviews from
               enrolled students, then follow lessons, reels and quizzes.
             </p>
             <p lang="si" className="font-si mt-2 hidden max-w-xl text-[16px] leading-[1.9] font-semibold text-ink-700 sm:mt-3 sm:block">
               ඔබට ගැළපෙන ගුරුවරයා සොයාගන්න — තහවුරු කළ profiles, සැබෑ සිසු reviews, පාඩම් සහ quizzes එකම තැනකින්.
             </p>
-            <div className="mt-5 max-w-xl sm:mt-8">
+            <div className="mt-3 max-w-xl sm:mt-8">
               <SearchBar />
             </div>
-            <div className="mt-4 flex flex-wrap gap-3 sm:mt-6">
-              <Link href="/explore" className="inline-flex h-12 items-center rounded-full bg-brand-600 px-6 text-sm font-bold text-white">
+            <div className="mt-3 flex flex-wrap gap-3 sm:mt-6">
+              <Link href="/explore" className="inline-flex h-11 items-center rounded-full bg-brand-600 px-6 text-sm font-bold text-white sm:h-12">
                 Explore teachers
               </Link>
-              <Link href="/map" className="inline-flex h-12 items-center rounded-full border border-ink-200 bg-white px-6 text-sm font-bold text-ink-800">
+              <Link href="/map" className="inline-flex h-11 items-center rounded-full border border-ink-200 bg-white px-6 text-sm font-bold text-ink-800 sm:h-12">
                 Browse by district
               </Link>
             </div>
-            <dl className="mt-5 grid max-w-xl grid-cols-4 gap-2 sm:mt-10 sm:gap-4">
+            <dl className="mt-3 grid max-w-xl grid-cols-4 gap-2 sm:mt-10 sm:gap-4">
               <HeroStat label="Teachers" value={stats.teacherCount} />
               <HeroStat label="Verified" value={stats.verifiedCount} />
               <HeroStat label="Reviews" value={stats.reviewCount} />
@@ -137,6 +137,7 @@ export default async function HomePage() {
               caption="A silent poster stands in until GuruLens classroom footage is supplied."
               posterSrc="/media/placeholders/hero-classroom.svg"
               videoSrc="/media/video/hero-classroom.mp4"
+              compact
             />
           </div>
         </div>
@@ -164,13 +165,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="district-map" className="section-pad bg-[#eef4fa]">
+      <section id="district-map" className="scroll-mt-28 bg-[#eef4fa] py-6 lg:section-pad">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-4 lg:mb-10">
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-3 lg:mb-10 lg:gap-4">
             <div>
               <p className="eyebrow">Island coverage</p>
-              <h2 className="display-title mt-3 text-4xl sm:text-5xl">Teachers by district</h2>
-              <p className="mt-3 max-w-xl text-[15px] text-ink-700">
+              <h2 className="display-title mt-2 text-[1.85rem] sm:text-5xl lg:mt-3">Teachers by district</h2>
+              <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-ink-700 lg:mt-3 lg:text-[15px]">
                 Every district is listed. A zero means no public teacher currently teaches there — not hidden coverage.
               </p>
             </div>
@@ -178,7 +179,7 @@ export default async function HomePage() {
               Open the full map
             </Link>
           </div>
-          <DistrictMap districts={districtCounts} />
+          <DistrictMap districts={districtCounts} compact />
         </div>
       </section>
 

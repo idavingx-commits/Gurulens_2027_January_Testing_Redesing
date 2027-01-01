@@ -36,29 +36,50 @@ const SHORT_LABELS: Record<string, string> = {
 };
 
 const LABEL_SHIFT: Record<string, { dx: number; dy: number }> = {
-  gampaha: { dx: -22, dy: -4 },
-  colombo: { dx: -24, dy: 0 },
-  kalutara: { dx: -22, dy: 6 },
-  kegalle: { dx: 16, dy: 10 },
-  kandy: { dx: 4, dy: -10 },
-  matale: { dx: 12, dy: -10 },
-  badulla: { dx: 14, dy: 4 },
-  ratnapura: { dx: 10, dy: 8 },
-  galle: { dx: -14, dy: 10 },
-  matara: { dx: 10, dy: 12 },
-  hambantota: { dx: 8, dy: 14 },
-  monaragala: { dx: 6, dy: -8 },
-  "nuwara-eliya": { dx: 20, dy: 14 },
+  jaffna: { dx: 0, dy: 2 },
+  kilinochchi: { dx: 8, dy: 4 },
+  mullaitivu: { dx: 6, dy: 0 },
+  mannar: { dx: -6, dy: 2 },
+  vavuniya: { dx: 4, dy: 0 },
+  puttalam: { dx: -8, dy: 0 },
+  kurunegala: { dx: -4, dy: 2 },
+  kandy: { dx: 2, dy: -2 },
+  matale: { dx: 10, dy: -6 },
+  badulla: { dx: 12, dy: 2 },
+  ratnapura: { dx: 8, dy: 6 },
+  monaragala: { dx: 8, dy: -4 },
+  hambantota: { dx: 10, dy: 8 },
+  gampaha: { dx: -28, dy: -2 },
+  colombo: { dx: -30, dy: 2 },
+  kalutara: { dx: -28, dy: 4 },
+  kegalle: { dx: -8, dy: -8 },
+  galle: { dx: -22, dy: 8 },
+  matara: { dx: 0, dy: 16 },
+  "nuwara-eliya": { dx: 26, dy: 10 },
 };
+
+// These names sit on top of neighbours at map size. They stay in the side lists
+// and appear on the island only while that district is hovered, focused, or selected.
+const CROWDED_LABELS = new Set([
+  "colombo",
+  "gampaha",
+  "kalutara",
+  "kegalle",
+  "galle",
+  "matara",
+  "nuwara-eliya",
+]);
 
 export function DistrictMap({
   districts,
   selectedSlug,
   error,
+  compact = false,
 }: {
   districts: DistrictCount[];
   selectedSlug?: string;
   error?: string | null;
+  compact?: boolean;
 }) {
   const [active, setActive] = useState(selectedSlug ?? "");
   const [query, setQuery] = useState("");
@@ -105,29 +126,33 @@ export function DistrictMap({
       />
       </div>
 
-      <div className="order-1 rounded-[28px] bg-white p-4 shadow-sm ring-1 ring-ink-200 sm:p-6 lg:order-2">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+      <div className="order-1 rounded-[28px] bg-white p-3 shadow-sm ring-1 ring-ink-200 sm:p-6 lg:order-2">
+        <div className="mb-2 flex flex-wrap items-end justify-between gap-2 sm:mb-4 sm:gap-3">
           <div>
             <p className="eyebrow">Sri Lanka</p>
-            <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-ink-900">25 districts</h2>
+            <h2 className="mt-1 text-xl font-extrabold tracking-tight text-ink-900 sm:text-2xl">25 districts</h2>
           </div>
-          <label className="block min-w-[12rem] flex-1 sm:max-w-xs">
+          <label className="block min-w-[10rem] flex-1 sm:max-w-xs">
             <span className="sr-only">Filter districts</span>
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Find a district"
-              className="h-11 w-full rounded-full border border-ink-200 bg-ink-50 px-4 text-sm text-ink-800"
+              className="h-10 w-full rounded-full border border-ink-200 bg-ink-50 px-4 text-sm text-ink-800 sm:h-11"
             />
           </label>
         </div>
 
-        <div className="rounded-[24px] bg-[#cfe6f8] px-2 py-2 sm:py-3">
+        <div className="rounded-[24px] bg-[#cfe6f8] px-2 py-1.5 sm:py-3">
         <svg
           viewBox={DISTRICT_MAP_VIEWBOX}
           role="img"
           aria-label="Map of Sri Lanka districts. Select a district to filter teachers."
-          className="mx-auto block h-[min(28vh,12.5rem)] w-auto max-w-full lg:h-[min(50vh,26rem)]"
+          className={
+            compact
+              ? "mx-auto block h-[min(20vh,8.75rem)] w-auto max-w-full lg:h-[min(46vh,23.5rem)]"
+              : "mx-auto block h-[min(26vh,11.25rem)] w-auto max-w-full lg:h-[min(42vh,23.5rem)]"
+          }
         >
           {DISTRICT_SHAPES.map((shape) => {
             const row = bySlug.get(shape.slug);
@@ -153,10 +178,14 @@ export function DistrictMap({
                     setActive(shape.slug);
                   }
                 }}
-              />
+              >
+                <title>{`${shape.name}: ${count} teacher${count === 1 ? "" : "s"}`}</title>
+              </path>
             );
           })}
           {DISTRICT_SHAPES.map((shape) => {
+            const isActive = active === shape.slug;
+            if (CROWDED_LABELS.has(shape.slug) && !isActive) return null;
             const shift = LABEL_SHIFT[shape.slug] ?? { dx: 0, dy: 0 };
             return (
               <text
@@ -166,16 +195,16 @@ export function DistrictMap({
                 textAnchor="middle"
                 dominantBaseline="middle"
                 className="district-label"
-                data-active={active === shape.slug ? "true" : "false"}
+                data-active={isActive ? "true" : "false"}
               >
-                {SHORT_LABELS[shape.slug] ?? shape.name}
+                {isActive ? shape.name : (SHORT_LABELS[shape.slug] ?? shape.name)}
               </text>
             );
           })}
         </svg>
         </div>
 
-        <div className="mt-3 rounded-2xl bg-brand-50 p-3 ring-1 ring-brand-100 sm:mt-4 sm:p-4" aria-live="polite">
+        <div className="mt-2 rounded-2xl bg-brand-50 p-3 ring-1 ring-brand-100 sm:mt-4 sm:p-4" aria-live="polite">
           {selected ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -201,7 +230,7 @@ export function DistrictMap({
               </Link>
             </div>
           ) : (
-            <p className="text-sm text-ink-700">
+            <p className="text-sm leading-snug text-ink-700">
               Select a district on the map, with the keyboard, or from the lists. Counts come from
               public teacher profiles only.
             </p>
