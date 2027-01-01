@@ -30,7 +30,7 @@ const MODE_META: Record<string, { label: string; icon: string; chip: string }> =
   online: {
     label: "Online",
     icon: "globe",
-    chip: "bg-accent-50 text-accent-700",
+    chip: "bg-brand-50 text-brand-800",
   },
   both: {
     label: "Hybrid",
@@ -85,14 +85,14 @@ export default async function ClassesPage({ searchParams }: { searchParams: Sear
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-4 pb-16 sm:px-6">
       {/* Header */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-accent-700 p-7 text-white shadow-2xl sm:p-10">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 p-7 text-white shadow-2xl sm:p-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-white/10 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-28 -left-10 size-72 rounded-full bg-accent-400/20 blur-3xl"
+          className="pointer-events-none absolute -bottom-28 -left-10 size-72 rounded-full bg-brand-300/25 blur-3xl"
         />
         <div className="relative">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[10.5px] font-black tracking-[0.16em] uppercase backdrop-blur-sm">
@@ -193,7 +193,7 @@ export default async function ClassesPage({ searchParams }: { searchParams: Sear
                   key={cls.id}
                   className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-ink-100 transition-all hover:-translate-y-0.5 hover:shadow-xl"
                 >
-                  <div className="relative h-36 overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-accent-700">
+                  <div className="relative h-36 overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900">
                     {cls.coverKey ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -307,7 +307,7 @@ export default async function ClassesPage({ searchParams }: { searchParams: Sear
                               ? "bg-ink-400"
                               : fillPct > 80
                                 ? "bg-warn-500"
-                                : "bg-gradient-to-r from-brand-500 to-accent-500"
+                                : "bg-gradient-to-r from-brand-500 to-brand-700"
                           }`}
                           style={{ width: `${Math.max(4, fillPct)}%` }}
                         />

@@ -72,7 +72,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
     <div className="mx-auto w-full max-w-7xl px-4 pt-4 pb-28 sm:px-6 lg:pb-16">
       <p className="eyebrow">Directory</p>
       <h1 className="display-title mt-2 text-4xl sm:text-5xl">{heading}</h1>
-      <p className="mt-3 max-w-2xl text-[15px] text-ink-500">
+      <p className="mt-3 max-w-2xl text-[15px] text-ink-700">
         {loadError
           ? loadError
           : total > 0

@@ -1,11 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Lensy motion placeholder poster">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Lensy character poster. Coming Soon.">
   <rect width="1280" height="720" fill="#eef6ff"/>
-  <circle cx="1040" cy="180" r="120" fill="#d7ecff"/>
   <circle cx="180" cy="560" r="90" fill="#d7ecff"/>
-  <circle cx="980" cy="430" r="150" fill="#0076d6"/>
-  <circle cx="980" cy="430" r="64" fill="none" stroke="#ffffff" stroke-width="16"/>
-  <circle cx="980" cy="430" r="22" fill="#ffffff"/>
-  <path d="M1084 534 L1160 610" stroke="#0a2b52" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="1100" cy="140" r="110" fill="#d7ecff"/>
+  <ellipse cx="980" cy="560" rx="90" ry="16" fill="#b6d8f5"/>
+  <path d="M980 250c70 0 118 56 118 124 0 76-48 132-118 132s-118-56-118-132c0-68 48-124 118-124Z" fill="#0076d6"/>
+  <path d="M980 274c52 0 88 44 88 100 0 60-36 104-88 104s-88-44-88-104c0-56 36-100 88-100Z" fill="#3ab1ff"/>
+  <ellipse cx="980" cy="386" rx="68" ry="56" fill="#f4fbff"/>
+  <ellipse cx="948" cy="386" rx="16" ry="20" fill="#0a2b52"/>
+  <circle cx="954" cy="378" r="5" fill="#ffffff"/>
+  <circle cx="1014" cy="386" r="22" fill="none" stroke="#0a2b52" stroke-width="6"/>
+  <ellipse cx="1014" cy="386" rx="12" ry="15" fill="#0a2b52"/>
+  <circle cx="1019" cy="379" r="4" fill="#ffffff"/>
+  <path d="M956 428c10 12 38 12 48 0" fill="none" stroke="#0a2b52" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="1076" cy="318" r="10" fill="#7ccdff"/>
+  <path d="M1054 468c22 8 38 28 34 48" fill="none" stroke="#005dab" stroke-width="14" stroke-linecap="round"/>
+  <rect x="1070" y="506" width="44" height="32" rx="8" fill="#0a2b52"/>
+  <path d="M1080 516h24M1080 526h16" stroke="#7ccdff" stroke-width="4" stroke-linecap="round"/>
   <text x="96" y="120" fill="#0a2b52" font-family="sans-serif" font-size="42" font-weight="700">Lensy</text>
-  <text x="96" y="172" fill="#3d5a80" font-family="sans-serif" font-size="26">Coming Soon · silent preview</text>
+  <text x="96" y="172" fill="#3d5a80" font-family="sans-serif" font-size="26">Coming Soon · silent character preview</text>
 </svg>

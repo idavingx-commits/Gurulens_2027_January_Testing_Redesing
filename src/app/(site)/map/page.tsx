@@ -9,7 +9,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/map" },
 };
 
-export default async function MapPage() {
+export default async function MapPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const sp = await searchParams;
+  const rawDistrict = sp.district;
+  const selectedSlug = (Array.isArray(rawDistrict) ? rawDistrict[0] : rawDistrict)?.trim() || undefined;
+
   let districts: Awaited<ReturnType<typeof getDistrictTeacherCounts>> = [];
   let error: string | null = null;
   try {
@@ -19,14 +27,14 @@ export default async function MapPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pt-4 pb-28 sm:px-6 lg:pb-16">
+    <div className="mx-auto w-full max-w-7xl px-4 pt-3 pb-[calc(8.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:pt-4 lg:pb-16">
       <p className="eyebrow">Discovery</p>
-      <h1 className="display-title mt-2 text-4xl sm:text-5xl">Find teachers by district</h1>
-      <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-500">
+      <h1 className="display-title mt-2 text-[2rem] sm:text-5xl">Find teachers by district</h1>
+      <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-700 sm:mt-3 sm:text-[15px]">
         Select any of the 25 districts. The lists and map use public teacher profiles only.
       </p>
-      <div className="mt-10">
-        <DistrictMap districts={districts} error={error} />
+      <div className="mt-4 lg:mt-10">
+        <DistrictMap districts={districts} selectedSlug={selectedSlug} error={error} />
       </div>
     </div>
   );

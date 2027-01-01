@@ -18,6 +18,39 @@ export type DistrictCount = {
   teacherCount: number;
 };
 
+const SHORT_LABELS: Record<string, string> = {
+  anuradhapura: "Anuradha.",
+  batticaloa: "Batti.",
+  colombo: "Colombo",
+  gampaha: "Gampaha",
+  kalutara: "Kalutara",
+  kegalle: "Kegalle",
+  kilinochchi: "Kilino.",
+  kurunegala: "Kuruneg.",
+  monaragala: "Monara.",
+  mullaitivu: "Mullai.",
+  "nuwara-eliya": "Nuwara",
+  polonnaruwa: "Polonn.",
+  trincomalee: "Trinco.",
+  hambantota: "Hamban.",
+};
+
+const LABEL_SHIFT: Record<string, { dx: number; dy: number }> = {
+  gampaha: { dx: -22, dy: -4 },
+  colombo: { dx: -24, dy: 0 },
+  kalutara: { dx: -22, dy: 6 },
+  kegalle: { dx: 16, dy: 10 },
+  kandy: { dx: 4, dy: -10 },
+  matale: { dx: 12, dy: -10 },
+  badulla: { dx: 14, dy: 4 },
+  ratnapura: { dx: 10, dy: 8 },
+  galle: { dx: -14, dy: 10 },
+  matara: { dx: 10, dy: 12 },
+  hambantota: { dx: 8, dy: 14 },
+  monaragala: { dx: 6, dy: -8 },
+  "nuwara-eliya": { dx: 20, dy: 14 },
+};
+
 export function DistrictMap({
   districts,
   selectedSlug,
@@ -72,7 +105,7 @@ export function DistrictMap({
       />
       </div>
 
-      <div className="order-1 rounded-[28px] bg-white p-4 shadow-sm ring-1 ring-ink-100 sm:p-6 lg:order-2">
+      <div className="order-1 rounded-[28px] bg-white p-4 shadow-sm ring-1 ring-ink-200 sm:p-6 lg:order-2">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="eyebrow">Sri Lanka</p>
@@ -89,11 +122,12 @@ export function DistrictMap({
           </label>
         </div>
 
+        <div className="rounded-[24px] bg-[#cfe6f8] px-2 py-2 sm:py-3">
         <svg
           viewBox={DISTRICT_MAP_VIEWBOX}
           role="img"
           aria-label="Map of Sri Lanka districts. Select a district to filter teachers."
-          className="mx-auto h-auto max-h-[52vh] w-full max-w-[360px] lg:max-h-none"
+          className="mx-auto block h-[min(28vh,12.5rem)] w-auto max-w-full lg:h-[min(50vh,26rem)]"
         >
           {DISTRICT_SHAPES.map((shape) => {
             const row = bySlug.get(shape.slug);
@@ -122,40 +156,75 @@ export function DistrictMap({
               />
             );
           })}
+          {DISTRICT_SHAPES.map((shape) => {
+            const shift = LABEL_SHIFT[shape.slug] ?? { dx: 0, dy: 0 };
+            return (
+              <text
+                key={`${shape.slug}-label`}
+                x={shape.cx + shift.dx}
+                y={shape.cy + shift.dy}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                className="district-label"
+                data-active={active === shape.slug ? "true" : "false"}
+              >
+                {SHORT_LABELS[shape.slug] ?? shape.name}
+              </text>
+            );
+          })}
         </svg>
+        </div>
 
-        <div className="mt-4 rounded-2xl bg-ink-50 p-4" aria-live="polite">
+        <div className="mt-3 rounded-2xl bg-brand-50 p-3 ring-1 ring-brand-100 sm:mt-4 sm:p-4" aria-live="polite">
           {selected ? (
-            <>
-              <p className="text-sm font-bold text-ink-900">
-                {selected.name}
-                {selected.nameSi ? (
-                  <span lang="si" className="font-si ml-2 font-semibold text-ink-500">
-                    {selected.nameSi}
-                  </span>
-                ) : null}
-              </p>
-              <p className="mt-1 text-sm text-ink-500">
-                {selected.teacherCount === 0
-                  ? "No public teachers currently list this district."
-                  : `${selected.teacherCount} public teacher${selected.teacherCount === 1 ? "" : "s"} list this district.`}
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-bold text-ink-900">
+                  {selected.name}
+                  {selected.nameSi ? (
+                    <span lang="si" className="font-si ml-2 font-semibold text-ink-600">
+                      {selected.nameSi}
+                    </span>
+                  ) : null}
+                </p>
+                <p className="mt-1 text-sm text-ink-700">
+                  {selected.teacherCount === 0
+                    ? "No public teachers currently list this district."
+                    : `${selected.teacherCount} public teacher${selected.teacherCount === 1 ? "" : "s"} list this district.`}
+                </p>
+              </div>
               <Link
                 href={`/explore?district=${selected.slug}`}
-                className="mt-3 inline-flex rounded-full bg-brand-600 px-4 py-2 text-[13px] font-bold text-white"
+                className="inline-flex rounded-full bg-brand-600 px-4 py-2 text-[13px] font-bold text-white"
               >
                 {selected.teacherCount === 0 ? "View empty results" : "Show these teachers"}
               </Link>
-            </>
+            </div>
           ) : (
-            <p className="text-sm text-ink-500">
+            <p className="text-sm text-ink-700">
               Select a district on the map, with the keyboard, or from the lists. Counts come from
               public teacher profiles only.
             </p>
           )}
         </div>
 
-        <p className="mt-3 text-[11px] leading-relaxed text-ink-400">
+        <div className="mt-3 flex flex-wrap gap-1.5 lg:hidden">
+          {districts.map((district) => (
+            <button
+              key={district.slug}
+              type="button"
+              onClick={() => setActive(district.slug)}
+              className={cn(
+                "rounded-full px-2.5 py-1 text-[11px] font-bold",
+                active === district.slug ? "bg-brand-600 text-white" : "bg-white text-ink-800 ring-1 ring-ink-200",
+              )}
+            >
+              {district.name}
+            </button>
+          ))}
+        </div>
+
+        <p className="mt-3 text-[11px] leading-relaxed text-ink-600">
           Boundaries: {DISTRICT_MAP_SOURCE.attribution}. {DISTRICT_MAP_SOURCE.license}.
         </p>
       </div>

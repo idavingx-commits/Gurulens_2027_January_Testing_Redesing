@@ -97,25 +97,25 @@ export default async function HomePage() {
     <div className="relative isolate">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(HOME_JSON_LD) }} />
 
-      <section className="relative overflow-hidden">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 pt-6 pb-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pt-10 lg:pb-24">
+      <section className="relative overflow-hidden bg-white">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 pt-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pt-10 lg:pb-24">
           <div>
             <p className="eyebrow">Sri Lanka&apos;s teacher platform</p>
-            <h1 className="display-title mt-4 text-[clamp(2.6rem,7vw,5.4rem)]">
+            <h1 className="display-title mt-3 text-[clamp(2.15rem,8vw,5.4rem)] sm:mt-4">
               Find the teacher
               <span className="mt-1 block text-brand-600">who fits.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-600">
+            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink-700 sm:mt-5 sm:text-[17px]">
               Compare public tuition profiles by subject, grade and district. Read reviews from
               enrolled students, then follow lessons, reels and quizzes.
             </p>
-            <p lang="si" className="font-si mt-3 max-w-xl text-[16px] leading-[1.9] font-semibold text-ink-600">
+            <p lang="si" className="font-si mt-2 hidden max-w-xl text-[16px] leading-[1.9] font-semibold text-ink-700 sm:mt-3 sm:block">
               ඔබට ගැළපෙන ගුරුවරයා සොයාගන්න — තහවුරු කළ profiles, සැබෑ සිසු reviews, පාඩම් සහ quizzes එකම තැනකින්.
             </p>
-            <div className="mt-8 max-w-xl">
+            <div className="mt-5 max-w-xl sm:mt-8">
               <SearchBar />
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-3 sm:mt-6">
               <Link href="/explore" className="inline-flex h-12 items-center rounded-full bg-brand-600 px-6 text-sm font-bold text-white">
                 Explore teachers
               </Link>
@@ -123,7 +123,7 @@ export default async function HomePage() {
                 Browse by district
               </Link>
             </div>
-            <dl className="mt-10 grid max-w-xl grid-cols-2 gap-4 sm:grid-cols-4">
+            <dl className="mt-5 grid max-w-xl grid-cols-4 gap-2 sm:mt-10 sm:gap-4">
               <HeroStat label="Teachers" value={stats.teacherCount} />
               <HeroStat label="Verified" value={stats.verifiedCount} />
               <HeroStat label="Reviews" value={stats.reviewCount} />
@@ -157,20 +157,20 @@ export default async function HomePage() {
               <article key={step.n} className="rounded-[28px] bg-ink-50 p-7">
                 <p className="text-sm font-black text-brand-600">{step.n}</p>
                 <h3 className="mt-3 text-2xl font-extrabold text-ink-900">{step.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{step.text}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-700">{step.text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-pad">
+      <section id="district-map" className="section-pad bg-[#eef4fa]">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4 lg:mb-10">
             <div>
               <p className="eyebrow">Island coverage</p>
               <h2 className="display-title mt-3 text-4xl sm:text-5xl">Teachers by district</h2>
-              <p className="mt-3 max-w-xl text-[15px] text-ink-500">
+              <p className="mt-3 max-w-xl text-[15px] text-ink-700">
                 Every district is listed. A zero means no public teacher currently teaches there — not hidden coverage.
               </p>
             </div>
@@ -227,7 +227,7 @@ export default async function HomePage() {
         <section className="section-pad bg-white">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
             <h2 className="display-title text-4xl">The teacher directory is open</h2>
-            <p className="mt-3 text-ink-500">No public teacher profiles are listed yet. New educators can join from Teacher Studio.</p>
+            <p className="mt-3 text-ink-700">No public teacher profiles are listed yet. New educators can join from Teacher Studio.</p>
           </div>
         </section>
       )}
@@ -242,11 +242,11 @@ export default async function HomePage() {
                 <Link key={subject.slug} href={`/explore?subject=${subject.slug}`} className="rounded-[24px] bg-white p-5 shadow-sm ring-1 ring-ink-100">
                   <h3 className="font-bold text-ink-900">{subject.name}</h3>
                   {subject.nameSi ? (
-                    <p lang="si" className="font-si text-sm text-ink-400">
+                    <p lang="si" className="font-si text-sm text-ink-600">
                       {subject.nameSi}
                     </p>
                   ) : null}
-                  <p className="mt-2 text-xs font-semibold text-ink-400">
+                  <p className="mt-2 text-xs font-semibold text-ink-600">
                     {subject.teacherCount} teacher{subject.teacherCount === 1 ? "" : "s"}
                   </p>
                 </Link>
@@ -262,8 +262,8 @@ export default async function HomePage() {
           <div>
             <p className="eyebrow">Lens AI</p>
             <h2 className="display-title mt-3 text-4xl sm:text-5xl">Meet Lensy</h2>
-            <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-ink-600">
-              Lensy is GuruLens&apos;s own study companion mark. The assistant is not available in
+            <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-ink-700">
+              Lensy is GuruLens&apos;s own study companion character. The assistant is not available in
               this product yet, so the preview stays silent and the feature is labelled Coming Soon.
             </p>
             <Link href="/lens" className="mt-6 inline-flex h-12 items-center rounded-full bg-brand-600 px-6 text-sm font-bold text-white">
@@ -318,7 +318,7 @@ export default async function HomePage() {
           <div>
             <p className="eyebrow">FAQ</p>
             <h2 className="display-title mt-3 text-4xl">Questions</h2>
-            <p className="mt-3 text-ink-500">Still unsure? The team replies through the contact page.</p>
+            <p className="mt-3 text-ink-700">Still unsure? The team replies through the contact page.</p>
             <Link href="/contact" className="mt-5 inline-flex text-sm font-bold text-brand-700">
               Contact GuruLens
             </Link>
@@ -329,7 +329,7 @@ export default async function HomePage() {
                 <summary className="cursor-pointer list-none text-[15px] font-bold text-ink-900 [&::-webkit-details-marker]:hidden">
                   {item.q}
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-ink-500">{item.a}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink-700">{item.a}</p>
               </details>
             ))}
           </div>
@@ -342,8 +342,8 @@ export default async function HomePage() {
 function HeroStat({ label, value }: { label: string; value: number }) {
   return (
     <div>
-      <dt className="text-[11px] font-bold tracking-wider text-ink-400 uppercase">{label}</dt>
-      <dd className="mt-1 text-3xl font-black tabular-nums text-ink-900">{value}</dd>
+      <dt className="text-[10px] font-bold tracking-wider text-ink-600 uppercase sm:text-[11px]">{label}</dt>
+      <dd className="mt-1 text-xl font-black tabular-nums text-ink-900 sm:text-3xl">{value}</dd>
     </div>
   );
 }

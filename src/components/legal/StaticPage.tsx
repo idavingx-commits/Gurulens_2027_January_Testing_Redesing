@@ -17,9 +17,9 @@ export function StaticPage({
     <article className="mx-auto w-full max-w-3xl px-4 pt-4 pb-16 sm:px-6">
       {kicker ? <p className="eyebrow">{kicker}</p> : null}
       <h1 className="display-title mt-3 text-4xl sm:text-5xl">{title}</h1>
-      <p className="mt-4 text-[16px] leading-relaxed text-ink-500">{intro}</p>
+      <p className="mt-4 text-[16px] leading-relaxed text-ink-700">{intro}</p>
       {updated ? (
-        <p className="mt-2 text-[12px] font-semibold text-ink-300">Last updated {updated}</p>
+        <p className="mt-2 text-[12px] font-semibold text-ink-500">Last updated {updated}</p>
       ) : null}
       <div className="mt-9 space-y-6">{children}</div>
     </article>
@@ -38,7 +38,7 @@ export function StaticSection({
   return (
     <section id={id} className="card scroll-mt-24 p-6 sm:p-7">
       <h2 className="text-lg font-extrabold tracking-tight text-ink-900">{title}</h2>
-      <div className="mt-3 space-y-3 text-[14px] leading-relaxed text-ink-600">{children}</div>
+      <div className="mt-3 space-y-3 text-[14px] leading-relaxed text-ink-700">{children}</div>
     </section>
   );
 }
