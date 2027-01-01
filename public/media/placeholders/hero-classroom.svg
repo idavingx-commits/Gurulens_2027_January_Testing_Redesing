@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="GuruLens classroom placeholder poster">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a2b52"/>
+      <stop offset="55%" stop-color="#0076d6"/>
+      <stop offset="100%" stop-color="#7ccdff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g)"/>
+  <circle cx="980" cy="180" r="160" fill="#ffffff" fill-opacity="0.12"/>
+  <circle cx="220" cy="540" r="200" fill="#0a1b3d" fill-opacity="0.18"/>
+  <rect x="160" y="180" width="520" height="320" rx="28" fill="#ffffff" fill-opacity="0.12"/>
+  <rect x="200" y="220" width="280" height="18" rx="9" fill="#ffffff" fill-opacity="0.7"/>
+  <rect x="200" y="258" width="200" height="14" rx="7" fill="#ffffff" fill-opacity="0.4"/>
+  <circle cx="860" cy="390" r="90" fill="#ffffff" fill-opacity="0.16"/>
+  <text x="80" y="640" fill="#ffffff" font-family="sans-serif" font-size="36" font-weight="700">GuruLens classroom film</text>
+</svg>
